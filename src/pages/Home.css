@@ -1,0 +1,102 @@
+/* --- PRIMARY BUTTONS (View Programs & Login) --- */
+.btn-hero {
+  background-color: #facc15 !important;
+  color: #000000 !important;
+  border: none !important;
+  font-weight: 700 !important;
+  width: auto !important;
+  min-width: 200px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px !important;
+  border-radius: 8px !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none;
+}
+
+.btn-hero:hover {
+  background-color: #f7d51d !important;
+  transform: translateY(-2px);
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+}
+
+/* --- STAT CARDS --- */
+.stat-card {
+  cursor: pointer;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+/* --- CARD --- */
+.card {
+  transition: all 0.3s ease;
+  border-bottom: 4px solid #facc15 !important;
+  background-color: #fff;
+  border-radius: 12px;
+  min-height: 320px;
+  height: 100%;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- READ MORE BUTTON FIX --- */
+.btn-read-more {
+  background-color: #facc15 !important;
+  color: #000 !important;
+  border: none !important;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: 20px !important;
+  width: fit-content !important;
+  min-width: unset !important;
+  margin-top: auto;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.btn-read-more:hover {
+  opacity: 0.9;
+}
+
+/* --- TEXT --- */
+.text-primary {
+  color: #1e4d8b !important;
+}
+
+/* --- HOME PAGE SECTION FIXES --- */
+section h2 {
+  color: #000 !important;
+}
+
+section p {
+  color: #666 !important;
+}
+
+.col-md-8 h2 {
+  color: #000 !important;
+}
+
+.col-md-8 p {
+  color: #555 !important;
+}
+
+/* --- ENSURE TEXT VISIBILITY ON HOMEPAGE --- */
+.col-lg-7 h1 {
+  color: #000 !important;
+}
+
+.col-lg-7 p {
+  color: #666 !important;
+}
+
+.badge {
+  color: #1e4d8b !important;
+}
+
