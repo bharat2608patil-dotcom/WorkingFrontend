@@ -84,17 +84,21 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [navigationItems, setNavigationItems] = useState([]);
   const [role, setRole] = useState(null);
+  const [userName, setUserName] = useState('User');
 
   useEffect(() => {
-    // Get role from localStorage and set navigation
     const storedRole = localStorage.getItem('role');
+    const storedName = localStorage.getItem('userName'); // Assuming you store name here
+    
     setRole(storedRole);
+    setUserName(storedName || 'User');
     setNavigationItems(getNavigationByRole(storedRole));
 
-    // Listen for storage changes (to detect login from other components)
     const handleStorageChange = () => {
       const updatedRole = localStorage.getItem('role');
+      const updatedName = localStorage.getItem('userName');
       setRole(updatedRole);
+      setUserName(updatedName || 'User');
       setNavigationItems(getNavigationByRole(updatedRole));
     };
 
@@ -114,14 +118,12 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
     setIsMobileOpen(!isMobileOpen);
   };
 
-  // Don't show sidebar if not logged in
   if (!role) {
     return null;
   }
 
   return (
     <>
-      {/* Mobile Toggle Button */}
       <motion.button
         className="sidebar-toggle-mobile"
         onClick={toggleMobileSidebar}
@@ -131,7 +133,6 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
         {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
       </motion.button>
 
-      {/* Mobile Overlay */}
       <AnimatePresence>
         {isMobileOpen && (
           <motion.div
@@ -144,17 +145,14 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
         )}
       </AnimatePresence>
 
-      {/* Sidebar */}
       <motion.aside
-        className={`sidebar ${isOpen ? 'expanded' : 'collapsed'} ${isMobileOpen ? 'mobile-open' : ''
-          }`}
+        className={`sidebar ${isOpen ? 'expanded' : 'collapsed'} ${isMobileOpen ? 'mobile-open' : ''}`}
         initial={false}
         animate={{
           width: isOpen ? '280px' : '80px',
         }}
         transition={{ duration: 0.3 }}
       >
-        {/* Desktop Toggle Button */}
         <motion.button
           className="sidebar-toggle"
           onClick={toggleSidebar}
@@ -164,7 +162,6 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
           {isOpen ? <ChevronLeft size={20} /> : <Menu size={20} />}
         </motion.button>
 
-        {/* Navigation */}
         <nav className="sidebar-nav">
           {navigationItems.map((item, index) => {
             const Icon = item.icon;
@@ -177,9 +174,7 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
               >
                 <NavLink
                   to={item.to}
-                  className={({ isActive }) =>
-                    `nav-item ${isActive ? 'active' : ''}`
-                  }
+                  className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
                   onClick={() => setIsMobileOpen(false)}
                 >
                   <Icon size={20} />
@@ -201,20 +196,31 @@ export const Sidebar = ({ onToggle, initialState = true }) => {
           })}
         </nav>
 
-        {/* Footer Info */}
-        {isOpen && (
-          <motion.div
-            className="sidebar-footer"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-          >
-            <div className="sidebar-info">
-              <p className="text-muted">System Version</p>
-              <p className="version">1.0.0</p>
+        {/* REPLACED SYSTEM VERSION WITH USER PROFILE SECTION */}
+        <div className="sidebar-footer">
+          <NavLink to="/profile" className="sidebar-profile-link">
+            <div className="sidebar-user-info">
+              <div className="user-avatar">
+                <User size={24} />
+              </div>
+              <AnimatePresence mode="wait">
+                {isOpen && (
+                  <motion.div 
+                    className="user-details"
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                  >
+                    <p className="user-name">{userName}</p>
+                    <p className="user-role-label">
+                      {role.replace('ROLE_', '').toLowerCase()}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </motion.div>
-        )}
+          </NavLink>
+        </div>
       </motion.aside>
     </>
   );

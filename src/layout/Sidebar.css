@@ -1,5 +1,4 @@
 /* Sidebar Styles */
-
 .sidebar {
   background: white;
   border-right: 2px solid #e9ecef;
@@ -122,28 +121,67 @@
   text-overflow: ellipsis;
 }
 
+/* Footer & Profile Section */
 .sidebar-footer {
   border-top: 1px solid #e9ecef;
-  padding: 1rem;
+  padding: 1.25rem 0.75rem;
   margin-top: auto;
+  background: #f8f9fa;
 }
 
-.sidebar-info {
-  text-align: center;
+.sidebar-profile-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  transition: background 0.2s ease;
 }
 
-.sidebar-info p {
-  margin: 0;
-  font-size: 0.875rem;
+.sidebar-profile-link:hover {
+  background-color: rgba(0, 0, 0, 0.05);
 }
 
-.sidebar-info p.text-muted {
-  color: #6c757d;
+.sidebar-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.sidebar-info .version {
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: #e9ecef;
   color: #1e4d8b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee2e6;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.user-name {
+  margin: 0;
   font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e4d8b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.user-role-label {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6c757d;
+  text-transform: capitalize;
 }
 
 /* Scrollbar */
