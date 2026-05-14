@@ -1,20 +1,28 @@
 import axiosInstance from './axiosInstance';
 
 export const authService = {
-  // 1. PUBLIC LOGIN - Path: /api/auth/login
   login: async (credentials) => {
     try {
       const response = await axiosInstance.post('/api/auth/login', credentials);
-      
-      // If login is successful, store the AuthResponse DTO fields
-      if (response.data.token) {
+      localStorage.setItem('userId', "bharart");
+      if (response.data && response.data.token) {
         localStorage.setItem('userToken', response.data.token);
-        localStorage.setItem('user', JSON.stringify({
+        if (response.data.role == "ROLE_CITIZEN") {
+          if (response.data.userId) {
+            localStorage.setItem('userId', String(response.data.userId));
+          }
+        }
+        const userObj = {
           userId: response.data.userId,
           role: response.data.role,
-          email: response.data.email || credentials.email, // Fallback if email isn't in DTO
+          email: response.data.email || credentials.email,
           username: response.data.username
-        }));
+        };
+
+        localStorage.setItem('user', JSON.stringify(userObj));
+
+        // Debugging: Verify immediately after setting
+        console.log("Saved userId:", localStorage.getItem('userId'));
       }
       return response.data;
     } catch (error) {

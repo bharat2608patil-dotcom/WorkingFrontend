@@ -1,11 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
-import './Layout.css';
 import { Sidebar } from './Sidebar';
-import { useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+import './Layout.css';
 
-export const Layout = ({ children }) => {
+const Layout = () => {
   const [sidebarOpen, setSidebarOpen] = React.useState(true);
   const location = useLocation();
   const isHomePage = location.pathname === '/' || location.pathname === '/home';
@@ -16,7 +16,7 @@ export const Layout = ({ children }) => {
       <div className={`layout-body ${!sidebarOpen ? 'sidebar-collapsed' : ''}`}>
         <Sidebar onToggle={setSidebarOpen} initialState={sidebarOpen} />
         <main className="main-content">
-          {children}
+          <Outlet /> {/* CRITICAL: Use Outlet for nested routes */}
         </main>
       </div>
       {!isHomePage && <Footer />}

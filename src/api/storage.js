@@ -4,7 +4,7 @@ export const getUserId = () => {
 };
 
 export const getEntityId = () => {
-  const stored = localStorage.getItem('entityId');
+  const stored = localStorage.getItem('activeEntityId');
   return stored ? Number(stored) : null;
 };
 

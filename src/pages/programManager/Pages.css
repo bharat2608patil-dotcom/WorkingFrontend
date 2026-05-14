@@ -33,11 +33,12 @@
 
 .page-header h2 {
   margin: 0 0 0.5rem 0;
-  color: white;
+  color: white !important;
   font-size: 2rem;
 }
 
 .page-header p {
+  color: white !important;
   margin: 0;
   opacity: 0.95;
 }
@@ -231,7 +232,7 @@
 
 .summary-header h3 {
   margin: 0;
-  color: white;
+  color: white !important;
 }
 
 .summary-cards {

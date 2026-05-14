@@ -1,21 +1,24 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
+
+// --- STYLES ---
 import 'react-toastify/dist/ReactToastify.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './styles/global.css';
 import './App.css';
 
-// --- COMPONENTS ---
+// --- COMPONENTS & LAYOUTS ---
 import ProtectedRoute from './components/global/ProtectedRoute';
+import Layout from './layout/Layout'; // Main Sidebar Layout
+import GuestLayout from './layout/GuestLayout'; // Public Layout
 
 // --- REGISTRY IMPORTS ---
-import { 
-  Layout, 
-  ComplianceDashboard, 
-  ComplianceCreate, 
-  DisplayAllCompliance, 
-  DisplayOneRecord, 
+import {
+  ComplianceDashboard,
+  ComplianceCreate,
+  DisplayAllCompliance,
+  DisplayOneRecord,
   ComplianceEdit,
   AuditDashboard,
   AuditCreate,
@@ -28,10 +31,8 @@ import {
   AuditDetails
 } from './core/registry';
 
-// --- HOME PAGE ---
+// --- PAGE IMPORTS ---
 import Home from './pages/Home';
-
-// --- ADMIN PAGES ---
 import AdminDashboard from './pages/admin/AdminDashboard';
 import Analytics from './pages/admin/Analytics';
 import AuditLogs from './pages/admin/AuditLogs';
@@ -41,22 +42,16 @@ import DocumentVerification from './pages/admin/DocumentVerification';
 import Settings from './pages/admin/Settings';
 import UserDetails from './pages/admin/UserDetails';
 import UsersPage from './pages/admin/UsersPage';
-
-// --- PROGRAM MANAGER PAGES ---
 import AllocateResources from './pages/programManager/AllocateResources';
 import BudgetSummary from './pages/programManager/BudgetSummary';
 import CreateBudget from './pages/programManager/CreateBudget';
 import CreatePrograms from './pages/programManager/CreatePrograms';
 import { Dashboard as ProgramManagerDashboard } from './pages/programManager/Dashboard';
-
-// --- FINANCIAL OFFICER PAGES ---
 import GrantSubsidyPage from './pages/financialofficer/GrantSubsidyPage';
 import OfficerAllApplications from './pages/financialofficer/OfficerAllApplications';
 import OfficerApplications from './pages/financialofficer/OfficerApplications';
 import VerifyDisclosure from './pages/financialofficer/VerifyDisclosure';
 import VerifyTaxation from './pages/financialofficer/VerifyTaxation';
-
-// --- CITIZEN PAGES ---
 import CitizenPrograms from './pages/citizen/CitizenPrograms';
 import CitizenSearchPage from './pages/citizen/CitizenSearchPage';
 import CreateDisclosure from './pages/citizen/CreateDisclosure';
@@ -67,24 +62,30 @@ import MyTaxations from './pages/citizen/MyTaxations';
 import PaymentScreen from './pages/citizen/PaymentScreen';
 import Profile from './pages/citizen/Profile';
 import Registration from './pages/citizen/Registration';
-
-// --- AUTH PAGES ---
 import ForgotPassword from './pages/auth/ForgotPassword';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 
-// Placeholder for missing components
 const Placeholder = ({ title }) => <div className="p-4"><h1>{title}</h1><p>Module coming soon.</p></div>;
 
 function App() {
   return (
     <Router>
-      <Layout>
-        <Routes>
-          {/* --- DEFAULT & HOME --- */}
+      <Routes>
+        
+        {/* --- GUEST ROUTES (Home, Login, Register) --- */}
+        <Route element={<GuestLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/home" element={<Home />} />
-          {/* --- COMPLIANCE & AUDIT (COMPLIANCE OFFICER) --- */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+        </Route>
+
+        {/* --- PROTECTED ROUTES (Sidebar Layout) --- */}
+        <Route element={<Layout />}>
+          
+          {/* COMPLIANCE OFFICER */}
           <Route element={<ProtectedRoute allowedRoles={['ROLE_COMPLIANCE_OFFICER']} />}>
             <Route path="/compliance" element={<ComplianceDashboard />} />
             <Route path="/compliance/create" element={<ComplianceCreate />} />
@@ -93,13 +94,8 @@ function App() {
             <Route path="/compliance/:id/edit" element={<ComplianceEdit />} />
           </Route>
 
-          {/* --- AUDITOR ROUTES --- */}
-          <Route element={<ProtectedRoute allowedRoles={['ROLE_AUDITOR']} />}>
-            <Route path="/compliance" element={<ComplianceDashboard />} />
-            <Route path="/compliance/create" element={<ComplianceCreate />} />
-            <Route path="/compliance/list" element={<DisplayAllCompliance />} />
-            <Route path="/compliance/:id" element={<DisplayOneRecord />} />
-            <Route path="/compliance/:id/edit" element={<ComplianceEdit />} />
+          {/* AUDITOR */}
+          <Route element={<ProtectedRoute allowedRoles={['ROLE_GOVERNMENT_AUDITOR']} />}>
             <Route path="/audit" element={<AuditDashboard />} />
             <Route path="/audit/create" element={<AuditCreate />} />
             <Route path="/audit/list" element={<DisplayAllAudits />} />
@@ -111,7 +107,7 @@ function App() {
             <Route path="/reports/:id" element={<ReportDetails />} />
           </Route>
 
-          {/* --- PROGRAM MANAGER ROUTES --- */}
+          {/* PROGRAM MANAGER */}
           <Route element={<ProtectedRoute allowedRoles={['ROLE_PROGRAM_MANAGER']} />}>
             <Route path="/program-manager/dashboard" element={<ProgramManagerDashboard />} />
             <Route path="/create-budget" element={<CreateBudget />} />
@@ -120,7 +116,7 @@ function App() {
             <Route path="/create-programs" element={<CreatePrograms />} />
           </Route>
 
-          {/* --- ADMIN ROUTES --- */}
+          {/* ADMIN */}
           <Route element={<ProtectedRoute allowedRoles={['ROLE_ADMIN']} />}>
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
             <Route path="/admin/users" element={<UsersPage />} />
@@ -134,9 +130,9 @@ function App() {
             <Route path="/admin/settings" element={<Settings />} />
           </Route>
 
-          {/* --- FINANCIAL OFFICER ROUTES --- */}
+          {/* FINANCIAL OFFICER */}
           <Route element={<ProtectedRoute allowedRoles={['ROLE_FINANCIAL_OFFICER']} />}>
-            <Route path="/officer/applications" element={<OfficerApplications />} />
+           <Route path="/officer/applications" element={<OfficerApplications />} />
             <Route path="/officer/all-applications" element={<OfficerAllApplications />} />
             <Route path="/officer/citizen-search" element={<CitizenSearchPage />} />
             <Route path="/officer/grant-subsidy" element={<GrantSubsidyPage />} />
@@ -145,7 +141,7 @@ function App() {
             <Route path="/officer/reports" element={<Placeholder title="Financial Summary & Reports" />} />
           </Route>
 
-          {/* --- CITIZEN ROUTES --- */}
+          {/* CITIZEN */}
           <Route element={<ProtectedRoute allowedRoles={['ROLE_CITIZEN']} />}>
             <Route path="/registration" element={<Registration />} />
             <Route path="/documents" element={<Documents />} />
@@ -158,16 +154,11 @@ function App() {
             <Route path="/citizen/payment-screen" element={<PaymentScreen />} />
             <Route path="/citizen/my-disclosure-history" element={<MyDisclosures />} />
           </Route>
+        </Route>
 
-          {/* --- AUTH & UTILS (NO PROTECTION) --- */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          
-          {/* --- CATCH ALL --- */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Layout>
+        {/* --- CATCH ALL --- */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <ToastContainer
         position="top-right"
@@ -175,9 +166,6 @@ function App() {
         hideProgressBar={false}
         newestOnTop={true}
         closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
         pauseOnHover
         style={{ maxWidth: "500px", minWidth: "max-content" }}
       />

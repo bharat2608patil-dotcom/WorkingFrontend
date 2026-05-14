@@ -1,5 +1,5 @@
 import axiosInstance from './axiosInstance';
-
+const PROGRAM_API = '/programs';
 // Create 
 // Response interceptor for error handling
 axiosInstance.interceptors.response.use(

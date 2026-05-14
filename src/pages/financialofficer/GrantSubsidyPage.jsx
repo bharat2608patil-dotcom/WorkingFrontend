@@ -1,35 +1,36 @@
 // src/roles/FinancialOfficer/aeshamodule3/GrantSubsidyPage.jsx
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Send, ArrowLeft, ShieldCheck, CheckCircle, AlertCircle, Info, XCircle } from 'lucide-react';
+import { Send, ArrowLeft, ShieldCheck, CheckCircle, AlertCircle, Info, XCircle, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import axiosInstance from '../../api/axiosInstance';
 import './GrantSubsidyPage.css';
-
+ 
 const GrantSubsidyPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { entityId, programId } = location.state || {};
-
+  const { entityId = '', programId = '' } = location.state || {};
+ 
   const [formData, setFormData] = useState({
-    entityId: entityId || '',
-    programId: programId || '',
+    entityId: entityId,
+    programId: programId,
     amount: '',
     date: new Date().toISOString().split('T')[0],
     status: 'VERIFIED'
   });
-
+ 
   const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
-
+  const [isSubmitting, setIsSubmitting] = useState(false);
+ 
   const triggerToast = (message, type = 'success') => {
     setToast({ show: true, message, type });
     setTimeout(() => setToast({ show: false, message: '', type: 'success' }), 3000);
   };
-
+ 
   const handleStatusChange = (e) => {
     const newStatus = e.target.value;
     setFormData({ ...formData, status: newStatus });
-
+ 
     switch (newStatus) {
       case 'VERIFIED':
         triggerToast("Status set to Verified. Ready for disbursement.", "info");
@@ -47,9 +48,22 @@ const GrantSubsidyPage = () => {
         break;
     }
   };
-
+ 
   const handleSubmit = async (e) => {
     e.preventDefault();
+   
+    // Validate required fields
+    if (!formData.entityId || !formData.programId) {
+      triggerToast("Entity ID and Program ID are required", "error");
+      return;
+    }
+   
+    if (!formData.amount) {
+      triggerToast("Please enter the subsidy amount", "error");
+      return;
+    }
+ 
+    setIsSubmitting(true);
     try {
       const loggedInUserId = localStorage.getItem('userId');
       const subsidyRequest = {
@@ -57,33 +71,35 @@ const GrantSubsidyPage = () => {
         amount: parseFloat(formData.amount),
         userId: parseInt(loggedInUserId, 10)
       };
-
+ 
       await axiosInstance.post('/subsidies/save', subsidyRequest);
-      
+     
       const finalMessages = {
         'VERIFIED': "Subsidy record verified successfully!",
         'GRANTED': "Subsidy successfully granted and disbursed!",
         'ONHOLD': "Subsidy has been placed on hold.",
         'CANCELLED': "Subsidy application has been cancelled."
       };
-
+ 
       const successType = formData.status === 'CANCELLED' ? 'error' : 'success';
       triggerToast(finalMessages[formData.status] || "Transaction completed!", successType);
-      
+     
       setTimeout(() => {
         navigate('/officer/applications');
       }, 2000);
-
+ 
     } catch (error) {
       triggerToast(error.response?.data?.message || "Server connection failed", "error");
+    } finally {
+      setIsSubmitting(false);
     }
   };
-
+ 
   return (
     <div className="grant-page-container">
       <AnimatePresence>
         {toast.show && (
-          <motion.div 
+          <motion.div
             className={`toast-notification ${toast.type}`}
             initial={{ opacity: 0, y: -100, x: '-50%' }}
             animate={{ opacity: 1, y: 30, x: '-50%' }}
@@ -99,46 +115,55 @@ const GrantSubsidyPage = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
+ 
       <div className="page-header">
         <button className="back-btn" onClick={() => navigate(-1)}>
           <ArrowLeft size={18} /> Back to Applications
         </button>
         <h2><ShieldCheck size={24} /> Issue New Subsidy</h2>
       </div>
-
+ 
       <div className="grant-card">
-        <form onSubmit={handleSubmit} className="grant-form">
+        {!entityId || !programId ? (
+          <div className="warning-message">
+            <AlertCircle size={24} />
+            <p>No application data received. Please select an application first.</p>
+            <button type="button" className="back-link-btn" onClick={() => navigate('/officer/applications')}>
+              Go back to Applications
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="grant-form">
           <div className="form-grid">
             <div className="input-group disabled">
               <label>Entity ID</label>
               <input type="text" value={formData.entityId} readOnly />
             </div>
-
+ 
             <div className="input-group disabled">
               <label>Program ID</label>
               <input type="text" value={formData.programId} readOnly />
             </div>
-
+ 
             <div className="input-group disabled">
               <label>Disbursement Date</label>
               <input type="date" value={formData.date} readOnly />
             </div>
-
+ 
             <div className="input-group">
               <label>Subsidy Amount (₹) <span className="required">*</span></label>
-              <input 
-                type="number" 
-                required 
+              <input
+                type="number"
+                required
                 placeholder="Enter sanctioned amount"
                 value={formData.amount}
                 onChange={(e) => setFormData({...formData, amount: e.target.value})}
               />
             </div>
-
+ 
             <div className="input-group">
               <label>Verification Status</label>
-              <select 
+              <select
                 value={formData.status}
                 onChange={handleStatusChange}
                 className="enum-select"
@@ -150,16 +175,30 @@ const GrantSubsidyPage = () => {
               </select>
             </div>
           </div>
-
+ 
           <div className="form-footer">
-            <button type="submit" className="submit-grant-btn">
-              <Send size={18} /> Confirm and Generate Subsidy
+            <button
+              type="submit"
+              className="submit-grant-btn"
+              disabled={isSubmitting || !formData.entityId || !formData.programId}
+            >
+              {isSubmitting ? (
+                <>
+                  <Loader2 size={18} className="animate-spin" /> Processing...
+                </>
+              ) : (
+                <>
+                  <Send size={18} /> Confirm and Generate Subsidy
+                </>
+              )}
             </button>
           </div>
         </form>
+        )}
       </div>
     </div>
   );
 };
-
+ 
 export default GrantSubsidyPage;
+ 

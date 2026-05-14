@@ -10,7 +10,7 @@
 /* BACK BUTTON */
 .auth-back-btn {
   position: fixed;      /* ✅ IMPORTANT */
-  top: 20px;            /* ✅ push BELOW header */
+  top: 100px;            /* ✅ push BELOW header */
   left: 20px;
   z-index: 9999;        /* ✅ stay above everything */
 

@@ -20,7 +20,9 @@ import {
   LayoutDashboard,
   Search,
   History,
-  CreditCard
+  CreditCard,
+  Package,     
+  CheckSquare
 } from 'lucide-react';
 import './Sidebar.css';
 
@@ -58,12 +60,14 @@ const getNavigationByRole = (role) => {
     ],
     'ROLE_CITIZEN': [
       { id: 601, label: 'Citizen Registration', to: '/registration', icon: UserCheck },
-      { id: 602, label: 'Upload Documents', to: '/documents', icon: FileText },
-      { id: 603, label: 'Create Disclosure', to: '/citizen/create-disclosure', icon: FileText },
-      { id: 604, label: 'Create Taxation', to: '/citizen/create-taxation', icon: Plus },
-      { id: 605, label: 'My Taxation History', to: '/citizen/my-taxation-history', icon: History },
-      { id: 606, label: 'Tax Payment', to: '/citizen/payment-screen', icon: CreditCard },
-      { id: 607, label: 'My Disclosure History', to: '/citizen/my-disclosure-history', icon: History },
+      { id: 602, label: 'View Programs', to: '/citizen/programs', icon: Package },
+      { id: 603, label: 'My Applications', to: '/citizen/my-applications', icon: CheckSquare },
+      { id: 604, label: 'Upload Documents', to: '/documents', icon: FileText },
+      { id: 605, label: 'Create Disclosure', to: '/citizen/create-disclosure', icon: FileText },
+      { id: 606, label: 'Create Taxation', to: '/citizen/create-taxation', icon: Plus },
+      { id: 607, label: 'My Taxation History', to: '/citizen/my-taxation-history', icon: History },
+      { id: 608, label: 'Tax Payment', to: '/citizen/payment-screen', icon: CreditCard },
+      { id: 609, label: 'My Disclosure History', to: '/citizen/my-disclosure-history', icon: History },
     ],
     'ROLE_GOVERNMENT_AUDITOR': [
       { id: 201, label: 'Audit Dashboard', to: '/audit', icon: BarChart2 },

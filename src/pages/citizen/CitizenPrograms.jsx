@@ -164,7 +164,6 @@ const CitizenPrograms = ({ defaultView = 'available' }) => {
             )}
           </div>
         </div>
-        <Footer />
       </div>
     </div>
   );

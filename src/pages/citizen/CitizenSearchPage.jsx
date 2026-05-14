@@ -125,7 +125,6 @@ const CitizenSearchPage = () => {
           </div>
         )}
 
-        <Footer />
       </div>
     </div>
   );

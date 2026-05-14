@@ -82,7 +82,6 @@ export const Header = () => {
           </motion.div>
           <div className="brand-text">
             <h1>FinanceGov</h1>
-            <p>{isLoggedIn ? getRoleDisplay(role) : 'Program Manager'}</p>
           </div>
         </div>
 
